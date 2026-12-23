@@ -5,24 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
+<meta name="theme-color" content="#fff6e8">
 <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 <link rel="alternate" hreflang="{{ page.lang }}" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 <link rel="alternate" hreflang="{{ page.other_lang }}" href="{{ site.url }}/{{ page.other | remove: './' }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ site.url }}/assets/header{% if page.lang == 'sl' %}-sl{% endif %}.jpg">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-{%- if page.lang == 'sl' %}{% assign home = 'sl.html' %}{% assign privacy = 'privacy-sl.html' %}{% assign support = 'support-sl.html' %}{% assign p = 'Zasebnost' %}{% assign s = 'Podpora' %}{% assign o = 'English' %}
-{%- else %}{% assign home = './' %}{% assign privacy = 'privacy.html' %}{% assign support = 'support.html' %}{% assign p = 'Privacy' %}{% assign s = 'Support' %}{% assign o = 'Slovenščina' %}{% endif %}
+{%- if page.lang == 'sl' %}{% assign home = 'sl.html' %}{% assign privacy = 'privacy-sl.html' %}{% assign support = 'support-sl.html' %}{% assign h = 'Domov' %}{% assign p = 'Zasebnost' %}{% assign s = 'Podpora' %}{% assign c = 'Kontakt' %}{% assign o = 'English' %}{% assign short = 'EN' %}
+{%- else %}{% assign home = './' %}{% assign privacy = 'privacy.html' %}{% assign support = 'support.html' %}{% assign h = 'Home' %}{% assign p = 'Privacy' %}{% assign s = 'Support' %}{% assign c = 'Contact' %}{% assign o = 'Slovenščina' %}{% assign short = 'SL' %}{% endif %}
 <nav>
-  <a class="brand" href="{{ home }}"><img src="assets/icon.png" alt="" width="40" height="40">Sudoku Garden</a>
-  <span class="links"><a href="{{ privacy }}">{{ p }}</a><a href="{{ support }}">{{ s }}</a><a href="{{ page.other }}" lang="{{ page.other_lang }}">{{ o }}</a></span>
+  <a class="brand" href="{{ home }}"><img src="assets/icon.png" alt="" width="36" height="36"><span>Sudoku Garden</span></a>
+  <span class="links"><a href="{{ privacy }}">{{ p }}</a><a href="{{ support }}">{{ s }}</a><a href="{{ page.other }}" lang="{{ page.other_lang }}" aria-label="{{ o }}"><span class="long">{{ o }}</span><span class="short">{{ short }}</span></a></span>
 </nav>
-{% if page.hero %}<img class="hero" src="{{ page.hero }}" alt="{{ page.hero_alt }}" width="1920" height="823">{% endif %}
-<main>
+{% if page.home %}{{ content }}{% else %}
+<header class="page-header"><h1>{{ page.heading }}</h1><p>{{ page.intro }}</p></header>
+<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,24 C240,40 480,8 720,24 C960,40 1200,8 1440,24 L1440,41 L0,41 Z"/></svg>
+<main class="panel"><div class="text">
 {{ content }}
-</main>
-<footer>© 2026 Sudoku Garden · <a href="mailto:{{ site.email }}">{{ site.email }}</a></footer>
+</div></main>
+<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,16 C240,0 480,32 720,16 C960,0 1200,32 1440,16 L1440,-1 L0,-1 Z"/></svg>
+{% endif %}
+<footer>
+  <p class="footer-links"><a href="{{ home }}">{{ h }}</a><a href="{{ privacy }}">{{ p }}</a><a href="{{ support }}">{{ s }}</a><a href="mailto:{{ site.email }}">{{ c }}</a></p>
+  <p>© 2026 Sudoku Garden</p>
+</footer>
 </body>
 </html>
